@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <title>FishMind Chatbot 🎣</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f7;
+      padding: 40px;
+      max-width: 600px;
+      margin: auto;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 10px;
+      width: 100%;
+    }
+    button {
+      background-color: #0077cc;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #005fa3;
+    }
+    #reply {
+      margin-top: 20px;
+      font-weight: bold;
+      background: #e0f7e0;
+      padding: 15px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>FishMind Chatbot 🎣</h1>
+  <p>Unesi pitanje o ribolovu:</p>
+  <input id="msg" placeholder="Koji mamac za klena?">
+  <button onclick="send()">Pošalji</button>
+  <div id="reply"></div>
+
+  <script>
+    async function send() {
+      const message = document.getElementById("msg").value
+      try {
+        const res = await fetch("https://b15fdc27-7596-40e1-9455-fccf006d0b22-00-31ydbzj98i9nb.spock.replit.dev/api/conversations", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message })
+        })
+        if (!res.ok) throw new Error("Greška u odgovoru sa servera")
+        const data = await res.json()
+        document.getElementById("reply").innerText = data.reply
+      } catch (err) {
+        document.getElementById("reply").innerText = "Greška: ne mogu dobiti odgovor od servera."
+        console.error(err)
+      }
+    }
+  </script>
+</body>
+</html>
